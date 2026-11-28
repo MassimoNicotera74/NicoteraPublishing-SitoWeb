@@ -1,52 +1,190 @@
-:root{--navy:#14284b;--navy2:#1d3a6b;--gold:#b8923a;--bg:#f8f7f3;--ink:#1e2430;--mut:#5b6472;--line:#e3dfd4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.65 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg)}
-img{max-width:100%;height:auto;display:block}a{color:var(--navy2)}
-h1,h2,h3{font-family:"Segoe UI",Arial,sans-serif;color:var(--navy);line-height:1.25;margin:0 0 .6em}
-h1{font-size:2.1rem}h2{font-size:1.5rem}h3{font-size:1.15rem}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:10}
-.bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.15rem "Segoe UI",Arial,sans-serif;color:var(--navy)}
-.brand img{height:50px;width:auto}
-nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0}
-nav a{display:block;padding:10px 14px;text-decoration:none;color:var(--navy);font:600 .95rem "Segoe UI",Arial,sans-serif;border-radius:4px}
-nav a:hover,nav a.on{background:var(--navy);color:#fff}
-#menu-btn{display:none;background:none;border:2px solid var(--navy);color:var(--navy);padding:8px 12px;font:600 .95rem "Segoe UI",Arial,sans-serif;border-radius:4px;cursor:pointer}
-.hero{background:#fff;text-align:center;padding:48px 0;border-bottom:1px solid var(--line)}
-.hero .logo{width:260px;max-width:70%;margin:0 auto 16px}
-.slogan{color:#8a6a1f;font:700 1.1rem "Segoe UI",Arial,sans-serif;letter-spacing:.14em;margin:0 0 18px}
-.hero p{max-width:640px;margin:0 auto 24px}
-section{padding:44px 0}.alt{background:#fff}
-.btn{display:inline-block;padding:12px 22px;border-radius:4px;background:var(--gold);color:#fff;text-decoration:none;font:700 .95rem "Segoe UI",Arial,sans-serif;margin:4px 6px 4px 0;border:2px solid var(--gold)}
-.btn:hover{background:#9c7a2c;border-color:#9c7a2c}
-.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}.btn.ghost:hover{background:var(--navy);color:#fff}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px}
-.book{display:flex;flex-direction:column}
-.cover{background:var(--line);aspect-ratio:2/3;border-radius:4px;margin-bottom:14px;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover}
-.book p{flex:1;color:var(--mut);font-size:.95rem}
-.todo{background:#fff6d6;padding:2px 6px;border-radius:3px}
-.about{display:grid;gap:30px;grid-template-columns:260px 1fr;align-items:start}
-.photo{background:var(--line);aspect-ratio:3/4;border-radius:6px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
-.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
-.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px 14px 56px;position:relative;font-family:"Segoe UI",Arial,sans-serif}
-.steps li:before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;line-height:30px;font-weight:700}
-.contacts p{font-size:1.1rem;margin:.4em 0}
-footer{background:var(--navy);color:#dfe5f0;padding:28px 0;font:.9rem/1.7 "Segoe UI",Arial,sans-serif}
-footer a{color:#fff}footer strong{color:var(--gold)}
-@media(max-width:760px){
- #menu-btn{display:block}
- nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:3px solid var(--gold)}
- nav.open{display:block}nav ul{flex-direction:column;padding:8px 20px}
- .bar{position:relative}.about{grid-template-columns:1fr}.photo{max-width:260px}
- h1{font-size:1.7rem}.hero{padding:44px 0}
+/* Nicotera Publishing – foglio di stile */
+:root{
+  --inchiostro:#10284a;
+  --notte:#0b1d36;
+  --ginestra:#f2b632;
+  --ginestra-scura:#d99a12;
+  --cielo:#eef3f9;
+  --testo:#1c2633;
+  --grigio:#556273;
+  --riga:#d8e0ea;
+  --wa:#1a8a4a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-.app-download{background:#fff;border-top:1px solid var(--line);padding:36px 0}
-.app-box{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
-.app-qr{margin:0;text-align:center;max-width:230px}
-.app-qr img{width:160px;height:160px;margin:0 auto 10px}
-.app-qr figcaption{font:.85rem/1.4 "Segoe UI",Arial,sans-serif;color:var(--mut)}
-.visite{text-align:center;margin:22px 0 0;font:.8rem "Segoe UI",Arial,sans-serif;color:var(--mut)}
-.visite span{color:var(--navy);font-weight:600}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.65 var(--sans);color:var(--testo);background:#fff}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--inchiostro)}
+h1,h2,h3{font-family:var(--serif);color:var(--inchiostro);line-height:1.2;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--ginestra);outline-offset:3px}
+.salta{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:100}
+.salta:focus{left:8px}
+
+/* Testata */
+.testata{background:#fff;border-bottom:1px solid var(--riga);position:sticky;top:0;z-index:20}
+.barra{display:flex;align-items:center;gap:20px;min-height:76px}
+.marchio{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--inchiostro);font:700 1.15rem var(--serif);margin-right:auto}
+.marchio img{width:52px;height:52px}
+.testata nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.testata nav a{display:block;padding:10px 12px;text-decoration:none;color:var(--testo);font-size:.98rem;border-bottom:3px solid transparent}
+.testata nav a:hover{color:var(--inchiostro);border-bottom-color:var(--riga)}
+.testata nav a[aria-current="page"]{color:var(--inchiostro);font-weight:600;border-bottom-color:var(--ginestra)}
+.menu-btn{display:none;background:#fff;border:2px solid var(--inchiostro);color:var(--inchiostro);padding:8px 14px;font:600 1rem var(--sans);border-radius:6px;cursor:pointer}
+
+/* Pulsanti */
+.btn{display:inline-block;padding:14px 24px;border-radius:8px;font:600 1.02rem/1.2 var(--sans);text-decoration:none;border:2px solid transparent;margin:4px 8px 4px 0;text-align:center;cursor:pointer}
+.btn-oro{background:var(--ginestra);color:var(--notte)}
+.btn-oro:hover{background:var(--ginestra-scura)}
+.btn-blu{background:var(--inchiostro);color:#fff}
+.btn-blu:hover{background:var(--notte)}
+.btn-chiaro{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-chiaro:hover{background:rgba(255,255,255,.12)}
+.btn-chiaro-blu{border-color:var(--inchiostro);color:var(--inchiostro)}
+.btn-chiaro-blu:hover{background:var(--cielo)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#136b39}
+.btn.piccolo{padding:10px 16px;font-size:.92rem;margin:0}
+.btn.pieno{display:block;margin:20px 0 0}
+
+/* Hero */
+.hero{background:var(--notte);color:#e9eef6;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:72px 24px 80px}
+.hero h1{color:#fff;max-width:19ch}
+.hero-sotto{font-size:1.2rem;max-width:36em;color:#d4deec}
+.hero-azioni{margin:28px 0 18px}
+.hero-nota{font-size:.95rem;color:#9fb2cc;margin:0}
+.ventaglio{position:relative;height:420px}
+.ventaglio img{position:absolute;left:50%;top:50%;width:190px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  transform:translate(-50%,-50%) rotate(calc((var(--i) - 2) * 9deg)) translateX(calc((var(--i) - 2) * 62px));
+  transform-origin:50% 120%;animation:apri 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+.ventaglio img:nth-child(3){z-index:3}.ventaglio img:nth-child(2),.ventaglio img:nth-child(4){z-index:2}
+@keyframes apri{from{transform:translate(-50%,-50%) rotate(0) translateX(0)}}
+
+/* Sezioni */
+.sezione{padding:80px 0}
+.sezione.chiara{background:var(--cielo)}
+.titolo-sezione{margin-bottom:36px}
+.testa-pagina{background:var(--cielo);padding:64px 0 48px;border-bottom:1px solid var(--riga)}
+.testa-pagina p{font-size:1.15rem;max-width:40em;color:var(--grigio)}
+.stretto{max-width:46em}
+.piccolo-testo{font-size:.92rem;color:var(--grigio)}
+
+/* Offerte */
+.offerte{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch}
+.offerta{border:1px solid var(--riga);border-radius:12px;padding:34px;display:flex;flex-direction:column}
+.offerta.principale{background:var(--inchiostro);border-color:var(--inchiostro);color:#e9eef6}
+.offerta.principale h3{color:#fff;font-size:1.7rem}
+.offerta h3{font-size:1.5rem}
+.offerta .btn{align-self:flex-start;margin-top:auto}
+.offerta.principale .btn-blu{background:var(--ginestra);color:var(--notte)}
+.offerta.principale .btn-blu:hover{background:var(--ginestra-scura)}
+.prezzo{font:700 1.5rem var(--serif);color:var(--inchiostro);margin:8px 0 22px}
+.offerta.principale .prezzo{color:var(--ginestra)}
+.spunte{list-style:none;padding:0;margin:0 0 1.2em}
+.spunte li{padding-left:30px;position:relative;margin:.35em 0}
+.spunte li:before{content:"";position:absolute;left:4px;top:.42em;width:14px;height:8px;border-left:3px solid var(--ginestra-scura);border-bottom:3px solid var(--ginestra-scura);transform:rotate(-45deg)}
+.offerta.principale .spunte li:before{border-color:var(--ginestra)}
+
+/* Passi (vera sequenza) */
+.passi{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.passi li{counter-increment:p;position:relative;padding-top:64px}
+.passi li:before{content:counter(p);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--inchiostro);color:#fff;font:700 1.25rem/46px var(--serif);text-align:center}
+.passi li:after{content:"";position:absolute;top:23px;left:58px;right:-16px;height:2px;background:var(--riga)}
+.passi li:last-child:after{display:none}
+.passi h3{font-size:1.2rem}
+.passi p{color:var(--grigio);margin:0}
+
+/* Chi sono */
+.chi{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+.chi-lungo{align-items:start}
+.chi-foto{border-radius:12px;width:300px;aspect-ratio:3/4;object-fit:cover}
+.testo-lungo p{max-width:42em}
+
+/* Servizi */
+.servizio{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+.servizio h3{margin-top:1.4em}
+.listino{background:#fff;border:1px solid var(--riga);border-top:6px solid var(--ginestra);border-radius:12px;padding:28px;position:sticky;top:100px}
+.listino-voce{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--riga);padding:12px 0;margin:0}
+.listino-voce span{color:var(--grigio)}
+.listino-voce strong{font-family:var(--serif);color:var(--inchiostro);white-space:nowrap;font-size:1.1rem}
+.faq{max-width:46em}
+.faq details{background:#fff;border:1px solid var(--riga);border-radius:10px;margin-bottom:12px}
+.faq summary{cursor:pointer;padding:18px 22px;font-weight:600;color:var(--inchiostro);list-style:none;position:relative;padding-right:52px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:22px;top:12px;font-size:1.6rem;color:var(--ginestra-scura)}
+.faq details[open] summary:after{content:"–"}
+.faq details p{padding:0 22px 18px;margin:0;color:var(--grigio)}
+
+/* Libri */
+.scaffale{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 28px}
+.libro img{border-radius:4px;box-shadow:0 10px 24px rgba(16,40,74,.18);margin-bottom:16px;aspect-ratio:2/3;object-fit:cover;width:100%}
+.libro h3{font-size:1.15rem}
+.libro p{font-size:.95rem;color:var(--grigio)}
+
+/* Contatti */
+.contatti{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.contatto{display:flex;flex-direction:column;border:1px solid var(--riga);border-radius:12px;padding:30px;text-decoration:none;color:var(--testo)}
+.contatto:hover{border-color:var(--inchiostro)}
+.contatto.wa{border-color:var(--wa);border-width:2px}
+.contatto h2{font-size:1.5rem}
+.contatto p{flex:1;overflow-wrap:anywhere}
+.contatto .btn{align-self:flex-start;margin:0}
+.app{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.app>div{flex:1 1 420px}
+.app img{width:150px;height:150px}
+
+/* Chiusura */
+.cta-finale{background:var(--ginestra);padding:64px 0}
+.cta-finale-in{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-finale h2{color:var(--notte);margin-bottom:.3em}
+.cta-finale p{max-width:34em;margin:0;color:#2a2410}
+.cta-finale .btn-oro{background:var(--notte);color:#fff}
+.cta-finale .btn-oro:hover{background:var(--inchiostro)}
+
+.piede{background:var(--notte);color:#b9c6d8;padding:56px 0 24px;font-size:.95rem}
+.piede a{color:#fff}
+.piede-griglia{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.piede-nome{font:700 1.3rem var(--serif);color:#fff;margin-bottom:.4em}
+.piede-titolo{color:var(--ginestra);font-weight:600;margin-bottom:.4em}
+.piede-fondo{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.piede-fondo p{margin:0}
+
+/* Schermi piccoli */
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;padding:56px 24px 40px}
+  .ventaglio{height:300px}
+  .ventaglio img{width:140px;transform:translate(-50%,-50%) rotate(calc((var(--i) - 2) * 9deg)) translateX(calc((var(--i) - 2) * 44px))}
+  .offerte,.servizio,.contatti{grid-template-columns:1fr}
+  .passi{grid-template-columns:1fr 1fr}
+  .passi li:after{display:none}
+  .listino{position:static}
+}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .testata .btn-wa.piccolo{display:none}
+  .testata nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--riga)}
+  .testata nav.aperto{display:block}
+  .testata nav ul{flex-direction:column;padding:8px 24px 16px}
+  .barra{position:relative}
+  .chi{grid-template-columns:1fr}
+  .chi-foto{width:220px}
+  .piede-griglia{grid-template-columns:1fr}
+  .sezione{padding:56px 0}
+}
+@media (max-width:560px){
+  .passi{grid-template-columns:1fr}
+  .btn{display:block;margin:8px 0}
+  .btn.piccolo{display:inline-block}
+  .contatto .btn{align-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ventaglio img{animation:none}
+}
