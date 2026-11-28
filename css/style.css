@@ -14,7 +14,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:18px/1.65 var(--sans);color:var(--testo);background:#fff}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;font:18px/1.65 var(--sans);color:var(--testo);background:#fff}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--inchiostro)}
 h1,h2,h3{font-family:var(--serif);color:var(--inchiostro);line-height:1.2;margin:0 0 .5em;font-weight:700}
@@ -129,7 +130,7 @@ p{margin:0 0 1em}
 .libro p{font-size:.95rem;color:var(--grigio)}
 
 /* Contatti */
-.contatti{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.contatti{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .contatto{display:flex;flex-direction:column;border:1px solid var(--riga);border-radius:12px;padding:30px;text-decoration:none;color:var(--testo)}
 .contatto:hover{border-color:var(--inchiostro)}
 .contatto.wa{border-color:var(--wa);border-width:2px}
