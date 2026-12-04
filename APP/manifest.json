@@ -3,8 +3,8 @@
  "short_name": "Nicotera",
  "start_url": "./index.html",
  "display": "standalone",
- "background_color": "#0B1D36",
- "theme_color": "#0B1D36",
+ "background_color": "#0B1C36",
+ "theme_color": "#0B1C36",
  "lang": "it",
  "icons": [
   {
