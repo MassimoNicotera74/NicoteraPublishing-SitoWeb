@@ -211,3 +211,17 @@ h1, h2, h3 { color: inherit; }
   .ventaglio-copertine { aspect-ratio: 3 / 2; }
   .ventaglio-copertine img { width: 36%; transform: translateX(calc(var(--i) * 28%)) rotate(calc((var(--i) - 2) * 3deg)); }
 }
+
+/* Sezione bambini in evidenza: voce del menu e, su telefono, striscia sempre visibile */
+#menu ul { align-items: center; }
+#menu a.voce-bambini, #menu a.voce-bambini[aria-current="page"] { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 6px; border: 0; border-radius: var(--radius-pill); background: #F59E2E; color: #2B1B0C; font-weight: 700; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out); }
+#menu a.voce-bambini:hover { background: #FFB84F; color: #2B1B0C; }
+.voce-bambini img, .striscia-bambini img { border-radius: 50%; flex: none; }
+.striscia-bambini { display: none; }
+@media (max-width: 60rem) {
+  #menu ul { align-items: stretch; }
+  #menu a.voce-bambini { margin-block: var(--space-sm); font-size: var(--text-md); }
+  .striscia-bambini { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 6px 16px; background: #F59E2E; color: #2B1B0C; font-weight: 700; text-decoration: none; }
+}
+@media (min-width: 60.01rem) and (max-width: 80rem) { #menu ul { gap: var(--space-md); } #menu a, .barra-wa { white-space: nowrap; } }
+@media (min-width: 60.01rem) and (max-width: 74rem) { .barra-wa { display: none; } }
