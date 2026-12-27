@@ -224,6 +224,7 @@ h2{font-weight:600;font-size:clamp(28px,5vw,40px);margin:6px 0 14px;text-align:c
     <p>Qui si impara giocando, e una storia inventata può diventare un libro!</p>
   </div>
   <button class="grande" id="b-entra-gioco">Entriamo!</button>
+  <p id="visite-giochi" hidden style="margin:20px 0 0;font-size:16px;font-weight:500">Visite: <span id="visite-numero"></span></p>
 </section>
 
 <!-- HOME -->
@@ -792,7 +793,9 @@ $("risposta").addEventListener("keydown",function(e){if(e.key==="Enter")entra();
 </script>
 <script>
 /* conta le visite come le altre pagine del sito; index.html e gioca.html valgono come una pagina sola */
-if(location.protocol==="https:"){window.goatcounter={path:"/virgola/",title:"Scrivi con Virgola"};(function(){var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://nicoterapublishing.goatcounter.com/count");document.body.appendChild(s);})();}
+if(location.protocol==="https:"){window.goatcounter={path:"/virgola/",title:"Scrivi con Virgola"};(function(){var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://nicoterapublishing.goatcounter.com/count");document.body.appendChild(s);})();
+/* mostra il numero delle visite in fondo a Benvenuti; se il servizio non risponde la scritta non compare */
+if(window.fetch)fetch("https://nicoterapublishing.goatcounter.com/counter/%2Fvirgola%2F.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var n=d&&d.count;if(!n)return;document.getElementById("visite-numero").textContent=n;document.getElementById("visite-giochi").hidden=false;}).catch(function(){});}
 </script>
 </body>
 </html>
