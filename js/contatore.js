@@ -1,20 +1,13 @@
+/* mostra in fondo alle pagine il totale delle visite al sito, lo stesso numero della web app e dell'app Android */
 (function () {
   var el = document.getElementById('visite'), box = document.getElementById('visite-box');
   if (!el || !box || !window.fetch) return;
-  var tries = 0;
-  var t = setInterval(function () {
-    if (++tries > 40) { clearInterval(t); return; }
-    if (!(window.goatcounter && window.goatcounter.get_data)) return;
-    clearInterval(t);
-    var p = window.goatcounter.get_data()['p'] || '/';
-    fetch('https://nicoterapublishing.goatcounter.com/counter/' + encodeURIComponent(p) + '.json')
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var n = d && (d.count !== undefined ? d.count : d.count_unique);
-        if (n === undefined || n === null || n === '') return;
-        el.textContent = n;
-        box.hidden = false;
-      })
-      .catch(function () {});
-  }, 250);
+  fetch('https://nicoterapublishing.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      if (!d || !d.count) return;
+      el.textContent = d.count;
+      box.hidden = false;
+    })
+    .catch(function () {});
 })();
