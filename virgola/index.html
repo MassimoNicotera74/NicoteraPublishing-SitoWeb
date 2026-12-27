@@ -409,7 +409,7 @@ h2{font-weight:600;font-size:clamp(28px,5vw,40px);margin:6px 0 14px;text-align:c
     <h3>Le mie storie</h3>
     <p>Le storie salvate si ritrovano nel livello 10-11 anni, in «Le mie storie»: si possono rileggere, ascoltare, stampare, trasformare in un libretto o cancellare. Restano solo su questo dispositivo. Ogni storia salvata vale 3 stelle.</p>
     <h3>Privacy</h3>
-    <p>L'app non chiede registrazione, nomi, foto o altri dati dei bambini. Non c'è pubblicità, non ci sono acquisti, chat o link esterni nella parte dedicata ai bambini. Le stelle, i nomi scritti sui libretti e le storie restano solo su questo dispositivo. Una storia esce da qui soltanto se un genitore decide di mandarla per mail.</p>
+    <p>L'app non chiede registrazione, nomi, foto o altri dati dei bambini. Non c'è pubblicità, non ci sono acquisti, chat o link esterni nella parte dedicata ai bambini. Le stelle, i nomi scritti sui libretti e le storie restano solo su questo dispositivo. Una storia esce da qui soltanto se un genitore decide di mandarla per mail. Contiamo solo quante volte viene aperta la pagina, con un servizio di statistiche senza cookie (GoatCounter): non sappiamo chi gioca né che cosa scrive.</p>
     <h3>La musica</h3>
     <p>La musica si sente solo nelle prime due schermate e si spegne con il pulsante della nota. Brano: «Where the Sun Goes to Sleep (Lullaby on Island)» di KonstantinPazuzuStudio, da Pixabay.</p>
     <h3>La voce</h3>
@@ -789,6 +789,10 @@ $("b-entra").addEventListener("click",entra);
 $("risposta").addEventListener("keydown",function(e){if(e.key==="Enter")entra();});
 })();
 
+</script>
+<script>
+/* conta le visite come le altre pagine del sito; index.html e gioca.html valgono come una pagina sola */
+if(location.protocol==="https:"){window.goatcounter={path:"/virgola/",title:"Scrivi con Virgola"};(function(){var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://nicoterapublishing.goatcounter.com/count");document.body.appendChild(s);})();}
 </script>
 </body>
 </html>
