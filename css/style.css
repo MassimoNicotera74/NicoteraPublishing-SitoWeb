@@ -225,3 +225,18 @@ h1, h2, h3 { color: inherit; }
 }
 @media (min-width: 60.01rem) and (max-width: 80rem) { #menu ul { gap: var(--space-md); } #menu a, .barra-wa { white-space: nowrap; } }
 @media (min-width: 60.01rem) and (max-width: 74rem) { .barra-wa { display: none; } }
+
+/* Video di presentazione nella home, sotto il titolo */
+.video-home { position: relative; margin-top: var(--space-lg); width: 100%; max-width: 400px; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; background: var(--color-night-2); border: 1px solid var(--color-gold); }
+.video-home[hidden], .video-home button[hidden] { display: none; }
+.video-home video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-home button { position: absolute; top: 12px; right: 12px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: var(--radius-pill); background: var(--color-gold); color: var(--color-night); font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+.video-home button:hover { background: var(--color-gold-soft); }
+@media (min-width: 68rem) {
+  .hero-testo:has(.video-home:not([hidden])) { display: grid; grid-template-columns: minmax(0, clamp(220px, 22vw, 300px)) minmax(0, 1fr); column-gap: var(--space-lg); align-content: start; }
+  .hero-testo:has(.video-home:not([hidden])) h1 { grid-column: 1 / -1; max-width: none; font-size: clamp(2.6rem, 4.6vw, 4rem); }
+  .hero-testo .video-home { grid-row: 2 / 4; align-self: start; }
+  .hero-testo:has(.video-home:not([hidden])) .lead { font-size: var(--text-md); }
+  .hero-testo:has(.video-home:not([hidden])) .azioni { margin-top: var(--space-md); align-self: start; }
+}
+@media (min-width: 60.01rem) and (max-width: 67.99rem) { .video-home { max-width: 300px; } .hero h1 { font-size: 3rem; } }
