@@ -278,6 +278,7 @@ h1, h2, h3 { color: inherit; }
 .calendario { background: var(--color-paper-2); border-bottom: 1px solid var(--color-rule); padding-block: var(--space-lg); }
 .calendario-in { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: var(--space-lg); align-items: center; }
 .calendario img { width: 100%; height: auto; border-radius: var(--radius-card); }
+.calendario .icona-app { border-radius: 20%; }
 .calendario h2 { font-size: var(--text-2xl); line-height: 1.15; }
 .calendario p { margin-top: var(--space-xs); color: var(--color-ink-2); }
 
