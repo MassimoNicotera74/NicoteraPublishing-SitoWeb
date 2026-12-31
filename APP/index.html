@@ -322,16 +322,19 @@ nav .act{color:var(--oro);font-weight:700}
 (function(){
 var pages=document.querySelectorAll('.page'),btns=document.querySelectorAll('nav [data-go]'),main=document.querySelector('main');
 var SOTTO={sicuri:'servizi',storie:'servizi',pubblica:'servizi'};
+/* il pulsante WhatsApp in basso segue il servizio che si sta guardando */
+var WA={sicuri:'Sicuri in Rete',storie:'Storie in Video',pubblica:'Pubblica il tuo libro'},wa=document.querySelector('nav a.wa'),waBase=wa.href;
+function messaggioWa(id){wa.href=WA[id]?'https://wa.me/393520466015?text='+encodeURIComponent('Ciao Massimo, vorrei informazioni su '+WA[id]):waBase}
 function fermaVideo(){document.querySelectorAll('.video-serv').forEach(function(v){if(!v.paused)v.pause()})}
 function go(id){
-fermaVideo();
+fermaVideo();messaggioWa(id);
 pages.forEach(function(p){p.classList.toggle('on',p.id===id)});
 btns.forEach(function(b){b.classList.toggle('act',b.dataset.go===(SOTTO[id]||id))});
 main.scrollTop=0;
 if(id!=='home'&&history.state!==id)history.pushState(id,'');
 }
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
-window.addEventListener('popstate',function(e){fermaVideo();var id=e.state||'home';pages.forEach(function(p){p.classList.toggle('on',p.id===id)});btns.forEach(function(b){b.classList.toggle('act',b.dataset.go===(SOTTO[id]||id))});main.scrollTop=0});
+window.addEventListener('popstate',function(e){fermaVideo();var id=e.state||'home';messaggioWa(id);pages.forEach(function(p){p.classList.toggle('on',p.id===id)});btns.forEach(function(b){b.classList.toggle('act',b.dataset.go===(SOTTO[id]||id))});main.scrollTop=0});
 document.querySelectorAll('[data-amz]').forEach(function(b){b.addEventListener('click',function(){
 window.open(b.dataset.url||'https://www.amazon.it/stores/Massimo-Nicotera/author/B0HJT78PJ1/allbooks','_blank','noopener');
 })});
