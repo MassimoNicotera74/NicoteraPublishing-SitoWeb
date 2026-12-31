@@ -240,3 +240,64 @@ h1, h2, h3 { color: inherit; }
   .hero-testo:has(.video-home:not([hidden])) .azioni { margin-top: var(--space-md); align-self: start; }
 }
 @media (min-width: 60.01rem) and (max-width: 67.99rem) { .video-home { max-width: 300px; } .hero h1 { font-size: 3rem; } }
+
+/* Copertine con un formato diverso: si vedono intere */
+.libro img.intera { object-fit: contain; object-position: 50% 100%; border-radius: 0; box-shadow: none; filter: drop-shadow(0 10px 10px color-mix(in oklab, var(--color-ink) 28%, transparent)); }
+
+/* Servizi a distanza */
+.distinguo { color: var(--color-accent-deep); font-weight: 600; }
+.notte .distinguo { color: var(--color-gold-soft); margin-top: var(--space-md); }
+.sotto-titolo { margin: var(--space-md) 0 var(--space-2xl); }
+.a-distanza { margin-top: var(--space-3xl); }
+.a-distanza .lead { margin: var(--space-sm) 0 var(--space-xl); }
+.a-distanza h2 { font-size: var(--text-3xl); }
+.schede { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.scheda { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); padding: var(--space-lg); background: var(--color-paper); border: 1px solid var(--color-rule); border-top: 3px solid var(--color-gold); border-radius: var(--radius-card); }
+.scheda .prezzo { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1; color: var(--color-accent-deep); }
+.scheda p:not([class]) { color: var(--color-ink-2); margin-bottom: var(--space-sm); }
+.scheda .btn { margin-top: auto; }
+.nota-schede { margin-top: var(--space-lg); }
+.testa-servizio { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xl); align-items: center; }
+.ritorno { margin-bottom: var(--space-md); font-size: var(--text-sm); }
+.ritorno a { color: var(--color-on-night-2); text-decoration-color: var(--color-gold); }
+.ritorno a::before { content: "‹ "; }
+.video-servizio { display: block; width: 270px; height: auto; aspect-ratio: 9 / 16; background: var(--color-night-2); border: 1px solid var(--color-gold); border-radius: var(--radius-card); }
+.listino-voce small { display: block; margin-top: 2px; font-size: var(--text-sm); color: var(--color-muted); }
+.listino-gruppo { font-size: var(--text-lg); margin-top: var(--space-lg); }
+.listino-gruppo:first-child { margin-top: 0; }
+.listino > .nota { margin-top: var(--space-md); }
+.passi-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.regole { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.regole li { padding-left: var(--space-md); border-left: 3px solid var(--color-gold); }
+.regole p { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.libro-guida { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
+.libro-guida img { width: 100%; height: auto; border-radius: var(--radius-card); }
+.libro-guida p { margin: var(--space-md) 0 var(--space-lg); max-width: 60ch; }
+
+/* Calendario da scaricare */
+.calendario { background: var(--color-paper-2); border-bottom: 1px solid var(--color-rule); padding-block: var(--space-lg); }
+.calendario-in { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: var(--space-lg); align-items: center; }
+.calendario img { width: 100%; height: auto; border-radius: var(--radius-card); }
+.calendario h2 { font-size: var(--text-2xl); line-height: 1.15; }
+.calendario p { margin-top: var(--space-xs); color: var(--color-ink-2); }
+
+.piede-griglia { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
+@media (max-width: 75rem) { .testa-servizio { gap: var(--space-xl); } }
+@media (max-width: 60rem) {
+  .piede-griglia, .schede, .testa-servizio, .passi-tre { grid-template-columns: minmax(0, 1fr); }
+  .video-servizio { justify-self: start; }
+}
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+  .testa-servizio { grid-template-columns: minmax(0, 1fr) 220px; }
+  .video-servizio { width: 220px; }
+}
+@media (max-width: 40rem) {
+  .regole { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .video-servizio { width: min(100%, 270px); justify-self: center; }
+  .libro-guida { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .libro-guida img { max-width: 200px; }
+  .libro-guida .btn { width: 100%; white-space: normal; }
+  .calendario-in { grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-md); }
+  .calendario .btn { grid-column: 1 / -1; }
+  .calendario h2 { font-size: var(--text-xl); }
+}
